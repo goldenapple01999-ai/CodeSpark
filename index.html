@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeSpark</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: lightblue;
+            margin: 0;
+            transition: 0.3s;
+        }
+
+        nav {
+            background: darkblue;
+            padding: 18px 10px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px 12px;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 40px auto;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px gray;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        img {
+            width: 300px;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: darkblue;
+            color: white;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .section {
+            background: white;
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 350px;
+            border-radius: 15px;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            border-radius: 8px;
+            border: 1px solid gray;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input[type="date"] {
+            width: 80%;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        .dark-mode {
+            background: #222;
+            color: white;
+        }
+
+        .dark-mode .card,
+        .dark-mode .section {
+            background: #333;
+            color: white;
+        }
+
+        .dark-mode h1 {
+            color: lightblue;
+        }
+
+        .dark-mode .project {
+            background: #444;
+        }
+
+        footer {
+            background: darkblue;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .progress-box {
+            margin-top: 20px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 15px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: darkblue;
+            border-radius: 10px;
+            animation: loadProgress 3s forwards;
+        }
+
+        @keyframes loadProgress {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .social {
+            margin-top: 25px;
+        }
+
+        .social a {
+            text-decoration: none;
+        }
+
+        .project {
+            background: #f5f5f5;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 8px gray;
+        }
+
+        .project h3 {
+            color: darkblue;
+        }
+
+        .project img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 10px;
+        }
+
+        #ageResult {
+            font-size: 20px;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        /* GAME */
+
+        #gameBox {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            height: 300px;
+            margin: 20px auto;
+            background: #e8f5e9;
+            border: 3px solid darkblue;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #coin {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            font-size: 35px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #gameResult {
+            font-size: 20px;
+            font-weight: bold;
+            color: darkblue;
+        }
+
+        /* LIFE CLOCK */
+
+        #lifeResult {
+            font-size: 19px;
+            font-weight: bold;
+            color: darkblue;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* CHATBOT */
+
+        #chatBox {
+            max-width: 350px;
+            margin: auto;
+        }
+
+        #chatMessages {
+            height: 300px;
+            overflow-y: auto;
+            background: #f1f1f1;
+            border: 2px solid darkblue;
+            border-radius: 15px;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .botMessage,
+        .userMessage {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .botMessage {
+            background: #dbeafe;
+            margin-right: auto;
+        }
+
+        .userMessage {
+            background: #c7f9cc;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        #chatInput {
+            width: 65%;
+            margin-top: 10px;
+        }
+
+        #chatSend {
+            width: 25%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .dark-mode #chatMessages {
+            background: #222;
+        }
+
+        .dark-mode .botMessage {
+            background: #444;
+            color: white;
+        }
+
+        .dark-mode .userMessage {
+            background: #355e3b;
+            color: white;
+        }
+
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                margin: 8px 10px;
+                font-size: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADING -->
+
+    <div id="loader">
+        <h2>Loading... ⏳</h2>
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            🌟 CodeSpark
+        </div>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#age">Age Calculator</a>
+        <a href="#game">Game</a>
+        <a href="#lifeclock">Life Clock</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- DARK MODE -->
+
+    <button onclick="toggleDarkMode()">
+        🌙 Dark Mode
+    </button>
+
+
+    <!-- HOME -->
+
+    <div class="card" id="home">
+
+        <h1>Welcome to My Website! 🎉</h1>
+
+        <p>
+            Learn • Create • Explore 🚀
+        </p>
+
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Explore My Website 👀
+        </button>
+
+        <p id="typing"></p>
+
+        <p id="greeting"></p>
+
+        <p id="message">
+            This website was made on my phone 📱
+        </p>
+
+        <img src="myphoto.jpg" alt="My Photo">
+
+        <br><br>
+
+        <button onclick="showMessage()">
+            Click Me
+        </button>
+
+        <p>
+            Visitors:
+            <span id="visitorCount">0</span> 👀
+        </p>
+
+        <p>
+            Current Time:
+            <span id="clock">00:00:00</span>
+        </p>
+
+        <p>
+            📅 Date:
+            <span id="date"></span>
+        </p>
+
+        <div class="progress-box">
+
+            <p>Website Progress 🚀</p>
+
+            <div class="progress">
+                <div class="progress-fill"></div>
+            </div>
+
+        </div>
+
+        <p id="quote"></p>
+
+
+        <!-- NAME -->
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="Enter your name">
+
+        <button onclick="greetVisitor()">
+            Say Hello 👋
+        </button>
+
+        <p id="nameGreeting"></p>
+
+
+        <!-- LANGUAGE -->
+
+        <select
+            id="language"
+            onchange="changeLanguage()">
+
+            <option value="en">
+                English 🇬🇧
+            </option>
+
+            <option value="ml">
+                Malayalam 🇮🇳
+            </option>
+
+        </select>
+
+        <p id="languageMessage">
+            Welcome to my website! 👋
+        </p>
+
+    </div>
+
+
+    <!-- ABOUT -->
+
+    <div class="section" id="about">
+
+        <h2>About</h2>
+
+        <p>
+            This is my first website.
+        </p>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="section" id="skills">
+
+        <h2>My Skills 🛠️</h2>
+
+        <p>💻 HTML & CSS</p>
+        <p>🐍 Python</p>
+        <p>🤖 Arduino</p>
+        <p>🎮 Game Development</p>
+
+    </div>
+
+
+    <!-- PROJECTS -->
+
+    <div class="section" id="projects">
+
+        <h2>My Projects 🚀</h2>
+
+        <div class="project">
+
+            <img
+                src="Robot.jpg"
+                alt="Fire Fighting Robot">
+
+            <h3>
+                🔥 Fire Fighting Robot
+            </h3>
+
+            <p>
+                Arduino-based robot project.
+            </p>
+
+            <button onclick="openRobotPage()">
+                View Project
+            </button>
+
+        </div>
+
+
+        <div class="project">
+
+            <img
+                src="Webpage.jpg"
+                alt="My Webpage">
+
+            <h3>
+                🌐 My Webpage
+            </h3>
+
+            <p>
+                A website created using HTML,
+                CSS and JavaScript.
+            </p>
+
+            <button onclick="openWebpage()">
+                View Project
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- AGE CALCULATOR -->
+
+    <div class="section" id="age">
+
+        <h2>🎂 Age Calculator</h2>
+
+        <p>
+            Enter your date of birth:
+        </p>
+
+        <input
+            type="date"
+            id="birthDate">
+
+        <br><br>
+
+        <button onclick="calculateAge()">
+            Calculate Age 🧮
+        </button>
+
+        <p id="ageResult"></p>
+
+    </div>
+
+
+    <!-- GAME -->
+
+    <div class="section" id="game">
+
+        <h2>🎮 Catch the Coin</h2>
+
+        <p>
+            Tap the coin as many times as you can!
+        </p>
+
+        <p>
+            🏆 Score:
+            <span id="score">0</span>
+        </p>
+
+        <p>
+            ⏱️ Time:
+            <span id="gameTime">30</span>
+            seconds
+        </p>
+
+        <div id="gameBox">
+
+            <div id="coin" onclick="catchCoin()">
+                🪙
+            </div>
+
+        </div>
+
+        <button onclick="startGame()">
+            ▶️ Start Game
+        </button>
+
+        <button onclick="resetGame()">
+            🔄 Reset
+        </button>
+
+        <p id="gameResult"></p>
+
+    </div>
+
+
+    <!-- LIFE CLOCK -->
+
+    <div class="section" id="lifeclock">
+
+        <h2>⏳ Life Clock</h2>
+
+        <div class="warning">
+
+            ⚠️ <b>Entertainment only!</b><br>
+
+            This is a fictional game and does
+            NOT predict how long anyone will live.
+
+        </div>
+
+        <br>
+
+        <input
+            type="number"
+            id="lifeAge"
+            min="1"
+            max="120"
+            placeholder="Enter your age">
+
+        <br><br>
+
+        <select id="lifeSex">
+
+            <option value="">
+                Select sex
+            </option>
+
+            <option value="female">
+                Female
+            </option>
+
+            <option value="male">
+                Male
+            </option>
+
+            <option value="other">
+                Prefer not to say
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <input
+            type="number"
+            id="lifeWeight"
+            min="1"
+            placeholder="Weight (optional)">
+
+        <br><br>
+
+        <select id="lifeStyle">
+
+            <option value="">
+                Select lifestyle
+            </option>
+
+            <option value="active">
+                Very active 🏃
+            </option>
+
+            <option value="normal">
+                Moderately active 🚶
+            </option>
+
+            <option value="low">
+                Not very active 🛋️
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <select id="smoking">
+
+            <option value="">
+                Smoking?
+            </option>
+
+            <option value="no">
+                No 🚭
+            </option>
+
+            <option value="yes">
+                Yes
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button onclick="startLifeClock()">
+            🔮 Start Life Clock
+        </button>
+
+        <p id="lifeResult"></p>
+
+    </div>
+
+
+    <!-- CHATBOT -->
+
+    <div class="section" id="chatbot">
+
+        <h2>🤖 CodeSpark Bot</h2>
+
+        <p>
+            Hi! I'm your mini website assistant.
+        </p>
+
+        <div id="chatBox">
+
+            <div id="chatMessages">
+
+                <div class="botMessage">
+                    🤖 Hello! I'm CodeSpark Bot.
+                    Ask me something!
+                </div>
+
+            </div>
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Try: 25 + 75"
+                onkeydown="chatEnter(event)">
+
+            <button
+                id="chatSend"
+                onclick="sendChat()">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+
+    <div class="section" id="contact">
+
+        <h2>Contact 📩</h2>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Your Name">
+
+        <br><br>
+
+        <textarea
+            id="userMessage"
+            placeholder="Your Message"></textarea>
+
+        <br><br>
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+        <p id="result"></p>
+
+        <div class="social">
+
+            <h3>Follow Me 🌐</h3>
+
+            <a
+                href="https://github.com/"
+                target="_blank">
+
+                <button>
+                    GitHub 💻
+                </button>
+
+            </a>
+
+            <a
+                href="https://www.youtube.com/"
+                target="_blank">
+
+                <button>
+                    YouTube ▶️
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 CodeSpark
+        </p>
+
+        <p>
+            Made with ❤️ on my phone 📱
+        </p>
+
+    </footer>
+
+
+    <button
+        id="topBtn"
+        onclick="goTop()">
+
+        ⬆️ Top
+
+    </button>
+
+
+    <script>
+
+        /* MESSAGE */
+
+        function showMessage() {
+
+            document.getElementById("message").innerHTML =
+                "Hello! Welcome to my website! 🎉";
+
+        }
+
+
+        /* DARK MODE */
+
+        function toggleDarkMode() {
+
+            document.body.classList.toggle("dark-mode");
+
+        }
+
+
+        /* CONTACT */
+
+        function sendMessage() {
+
+            let name =
+                document.getElementById("name").value;
+
+            if (name === "") {
+
+                document.getElementById("result").innerHTML =
+                    "Please enter your name.";
+
+            } else {
+
+                document.getElementById("result").innerHTML =
+                    "Thank you, " + name + "! 😊";
+
+            }
+
+        }
+
+
+        /* VISITOR COUNTER */
+
+        let count =
+            localStorage.getItem("visitorCount");
+
+        if (count === null) {
+            count = 0;
+        }
+
+        count++;
+
+        localStorage.setItem(
+            "visitorCount",
+            count
+        );
+
+        document.getElementById(
+            "visitorCount"
+        ).innerHTML = count;
+
+
+        /* CLOCK */
+
+        function updateClock() {
+
+            let now = new Date();
+
+            document.getElementById("clock").innerHTML =
+                now.toLocaleTimeString();
+
+        }
+
+        setInterval(updateClock, 1000);
+
+        updateClock();
+
+
+        /* TYPING */
+
+        let text =
+            "Welcome to my awesome website! 🚀";
+
+        let i = 0;
+
+        function typeText() {
+
+            if (i < text.length) {
+
+                document.getElementById(
+                    "typing"
+                ).innerHTML += text.charAt(i);
+
+                i++;
+
+                setTimeout(typeText, 80);
+
+            }
+
+        }
+
+        typeText();
+
+
+        /* GREETING */
+
+        function showGreeting() {
+
+            let hour =
+                new Date().getHours();
+
+            let message;
+
+            if (hour < 12) {
+
+                message = "Good morning! ☀️";
+
+            } else if (hour < 18) {
+
+                message = "Good afternoon! 🌤️";
+
+            } else {
+
+                message = "Good evening! 🌙";
+
+            }
+
+            document.getElementById(
+                "greeting"
+            ).innerHTML = message;
+
+        }
+
+        showGreeting();
+
+
+        /* DATE DD/MM/YYYY */
+
+        function showDate() {
+
+            let today =
+                new Date();
+
+            let day =
+                String(today.getDate())
+                .padStart(2, "0");
+
+            let month =
+                String(today.getMonth() + 1)
+                .padStart(2, "0");
+
+            let year =
+                today.getFullYear();
+
+            document.getElementById(
+                "date"
+            ).innerHTML =
+                day + "/" + month + "/" + year;
+
+        }
+
+        showDate();
+
+
+        /* QUOTE */
+
+        let quotes = [
+
+            "Keep learning! 📚",
+            "You can build amazing things! 🚀",
+            "Never stop creating! 💡",
+            "Practice makes progress! ⭐",
+            "Believe in your ideas! 🌟"
+
+        ];
+
+        document.getElementById(
+            "quote"
+        ).innerHTML =
+            quotes[
+                Math.floor(
+                    Math.random() * quotes.length
+                )
+            ];
+
+
+        /* NAME */
+
+        function greetVisitor() {
+
+            let name =
+                document.getElementById(
+                    "visitorName"
+                ).value;
+
+            if (name === "") {
+
+                document.getElementById(
+                    "nameGreeting"
+                ).innerHTML =
+                    "Please enter your name 😊";
+
+            } else {
+
+                document.getElementById(
+                    "nameGreeting"
+                ).innerHTML =
+                    "Hello, " + name +
+                    "! Welcome to CodeSpark! 🚀";
+
+            }
+
+        }
+
+
+        /* LANGUAGE */
+
+        function changeLanguage() {
+
+            let language =
+                document.getElementById(
+                    "language"
+                ).value;
+
+            if (language === "ml") {
+
+                document.getElementById(
+                    "languageMessage"
+                ).innerHTML =
+                    "എന്റെ വെബ്സൈറ്റിലേക്ക് സ്വാഗതം! 👋";
+
+            } else {
+
+                document.getElementById(
+                    "languageMessage"
+                ).innerHTML =
+                    "Welcome to my website! 👋";
+
+            }
+
+        }
+
+
+        /* PROJECT PAGES */
+
+        function openRobotPage() {
+
+            window.location.href =
+                "Robot.html";
+
+        }
+
+
+        function openWebpage() {
+
+            window.location.href =
+                "Webpage.html";
+
+        }
+
+
+        /* AGE CALCULATOR */
+
+        function calculateAge() {
+
+            let birthInput =
+                document.getElementById(
+                    "birthDate"
+                ).value;
+
+            let result =
+                document.getElementById(
+                    "ageResult"
+                );
+
+            if (birthInput === "") {
+
+                result.innerHTML =
+                    "Please select your date of birth. 📅";
+
+                return;
+
+            }
+
+            let birthDate =
+                new Date(
+                    birthInput + "T00:00:00"
+                );
+
+            let today =
+                new Date();
+
+            if (birthDate > today) {
+
+                result.innerHTML =
+                    "Please enter a valid date. ❌";
+
+                return;
+
+            }
+
+            let years =
+                today.getFullYear() -
+                birthDate.getFullYear();
+
+            let months =
+                today.getMonth() -
+                birthDate.getMonth();
+
+            let days =
+                today.getDate() -
+                birthDate.getDate();
+
+            if (days < 0) {
+
+                months--;
+
+                let previousMonth =
+                    new Date(
+                        today.getFullYear(),
+                        today.getMonth(),
+                        0
+                    );
+
+                days +=
+                    previousMonth.getDate();
+
+            }
+
+            if (months < 0) {
+
+                years--;
+
+                months += 12;
+
+            }
+
+            result.innerHTML =
+                "You are " +
+                years +
+                " years, " +
+                months +
+                " months, and " +
+                days +
+                " days old. 🎉";
+
+        }
+
+
+        /* CATCH THE COIN */
+
+        let score = 0;
+        let timeLeft = 30;
+        let gameRunning = false;
+        let gameTimer;
+
+
+        function startGame() {
+
+            if (gameRunning) {
+                return;
+            }
+
+            score = 0;
+            timeLeft = 30;
+            gameRunning = true;
+
+            document.getElementById("score").innerHTML =
+                score;
+
+            document.getElementById("gameTime").innerHTML =
+                timeLeft;
+
+            document.getElementById("gameResult").innerHTML =
+                "Catch the coin! 🪙";
+
+            document.getElementById("coin").style.display =
+                "flex";
+
+            moveCoin();
+
+            gameTimer =
+                setInterval(function() {
+
+                    timeLeft--;
+
+                    document.getElementById("gameTime").innerHTML =
+                        timeLeft;
+
+                    if (timeLeft <= 0) {
+                        endGame();
+                    }
+
+                }, 1000);
+
+        }
+
+
+        function catchCoin() {
+
+            if (!gameRunning) {
+                return;
+            }
+
+            score++;
+
+            document.getElementById("score").innerHTML =
+                score;
+
+            moveCoin();
+
+        }
+
+
+        function moveCoin() {
+
+            let gameBox =
+                document.getElementById("gameBox");
+
+            let coin =
+                document.getElementById("coin");
+
+            let maxX =
+                gameBox.clientWidth -
+                coin.offsetWidth;
+
+            let maxY =
+                gameBox.clientHeight -
+                coin.offsetHeight;
+
+            let x =
+                Math.floor(
+                    Math.random() * maxX
+                );
+
+            let y =
+                Math.floor(
+                    Math.random() * maxY
+                );
+
+            coin.style.left =
+                x + "px";
+
+            coin.style.top =
+                y + "px";
+
+        }
+
+
+        function endGame() {
+
+            gameRunning = false;
+
+            clearInterval(gameTimer);
+
+            document.getElementById("coin").style.display =
+                "none";
+
+            document.getElementById("gameResult").innerHTML =
+                "⏰ Time's up! Your score is " +
+                score +
+                "! 🏆";
+
+        }
+
+
+        function resetGame() {
+
+            clearInterval(gameTimer);
+
+            gameRunning = false;
+
+            score = 0;
+            timeLeft = 30;
+
+            document.getElementById("score").innerHTML =
+                "0";
+
+            document.getElementById("gameTime").innerHTML =
+                "30";
+
+            document.getElementById("coin").style.display =
+                "none";
+
+            document.getElementById("gameResult").innerHTML =
+                "Press Start Game to play! 🎮";
+
+        }
+
+
+        /* FICTIONAL LIFE CLOCK */
+
+        function startLifeClock() {
+
+            let age =
+                Number(
+                    document.getElementById(
+                        "lifeAge"
+                    ).value
+                );
+
+            let sex =
+                document.getElementById(
+                    "lifeSex"
+                ).value;
+
+            let lifestyle =
+                document.getElementById(
+                    "lifeStyle"
+                ).value;
+
+            let smoking =
+                document.getElementById(
+                    "smoking"
+                ).value;
+
+            let result =
+                document.getElementById(
+                    "lifeResult"
+                );
+
+            if (
+                age < 1 ||
+                age > 120 ||
+                sex === "" ||
+                lifestyle === "" ||
+                smoking === ""
+            ) {
+
+                result.innerHTML =
+                    "Please complete the required fields. 😊";
+
+                return;
+
+            }
+
+            let randomYears =
+                Math.floor(
+                    Math.random() * 70
+                ) + 10;
+
+            let randomDays =
+                randomYears * 365 +
+                Math.floor(
+                    Math.random() * 365
+                );
+
+            let futureDate =
+                new Date();
+
+            futureDate.setDate(
+                futureDate.getDate() +
+                randomDays
+            );
+
+            let day =
+                String(
+                    futureDate.getDate()
+                ).padStart(2, "0");
+
+            let month =
+                String(
+                    futureDate.getMonth() + 1
+                ).padStart(2, "0");
+
+            let year =
+                futureDate.getFullYear();
+
+            result.innerHTML =
+                "🔮 Fictional result:<br><br>" +
+                "⏳ Fictional countdown: " +
+                randomYears +
+                " years<br>" +
+                "📅 Fictional date: " +
+                day + "/" +
+                month + "/" +
+                year +
+                "<br><br>" +
+                "🎮 This is randomly generated " +
+                "for entertainment only.<br>" +
+                "It does NOT predict your real lifespan.";
+
+        }
+
+
+        /* =====================================
+           CHATBOT
+           ===================================== */
+
+        function addChatMessage(message, sender) {
+
+            let chat =
+                document.getElementById(
+                    "chatMessages"
+                );
+
+            let newMessage =
+                document.createElement("div");
+
+            if (sender === "bot") {
+
+                newMessage.className =
+                    "botMessage";
+
+                newMessage.innerHTML =
+                    "🤖 " + message;
+
+            } else {
+
+                newMessage.className =
+                    "userMessage";
+
+                newMessage.innerHTML =
+                    "👤 " + message;
+
+            }
+
+            chat.appendChild(newMessage);
+
+            chat.scrollTop =
+                chat.scrollHeight;
+
+        }
+
+
+        function sendChat() {
+
+            let input =
+                document.getElementById(
+                    "chatInput"
+                );
+
+            let message =
+                input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+            addChatMessage(
+                message,
+                "user"
+            );
+
+            input.value = "";
+
+            setTimeout(
+                function() {
+
+                    let reply =
+                        getBotReply(message);
+
+                    addChatMessage(
+                        reply,
+                        "bot"
+                    );
+
+                },
+                300
+            );
+
+        }
+
+
+        function chatEnter(event) {
+
+            if (event.key === "Enter") {
+                sendChat();
+            }
+
+        }
+
+
+        /* =====================================
+           MATHS
+           ===================================== */
+
+        function calculateMath(message) {
+
+            let text =
+                message
+                    .toLowerCase()
+                    .replace(/,/g, "")
+                    .trim();
+
+
+            /*
+             HALF OF NUMBER
+
+             Example:
+             half of 80
+            */
+
+            let halfMatch =
+                text.match(
+                    /^half\s+of\s+(\d+(?:\.\d+)?)$/
+                );
+
+            if (halfMatch) {
+
+                let number =
+                    Number(halfMatch[1]);
+
+                if (
+                    number < 1 ||
+                    number > 100000
+                ) {
+
+                    return "Please use a number from 1 to 1,00,000. 🔢";
+
+                }
+
+                return (
+                    "Half of " +
+                    number +
+                    " = " +
+                    (number / 2)
+                );
+
+            }
+
+
+            /*
+             PERCENTAGE
+
+             Example:
+             20% of 500
+            */
+
+            let percentMatch =
+                text.match(
+                    /^(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)$/
+                );
+
+            if (percentMatch) {
+
+                let percent =
+                    Number(percentMatch[1]);
+
+                let number =
+                    Number(percentMatch[2]);
+
+                if (
+                    percent < 0 ||
+                    percent > 100
+                ) {
+
+                    return "Please use a percentage from 0% to 100%. 📊";
+
+                }
+
+                if (
+                    number < 1 ||
+                    number > 100000
+                ) {
+
+                    return "Please use a number from 1 to 1,00,000. 🔢";
+
+                }
+
+                let answer =
+                    (percent / 100) * number;
+
+                return (
+                    percent +
+                    "% of " +
+                    number +
+                    " = " +
+                    answer
+                );
+
+            }
+
+
+            /*
+             ADDITION / SUBTRACTION /
+             MULTIPLICATION / DIVISION
+
+             Supports:
+             +
+             -
+             *
+             ×
+             /
+             ÷
+            */
+
+            let mathMatch =
+                text.match(
+                    /^(\d+(?:\.\d+)?)\s*(\+|-|\*|×|\/|÷)\s*(\d+(?:\.\d+)?)$/
+                );
+
+            if (mathMatch) {
+
+                let first =
+                    Number(mathMatch[1]);
+
+                let operator =
+                    mathMatch[2];
+
+                let second =
+                    Number(mathMatch[3]);
+
+
+                if (
+                    first < 1 ||
+                    first > 100000 ||
+                    second < 1 ||
+                    second > 100000
+                ) {
+
+                    return "Please use numbers from 1 to 1,00,000. 🔢";
+
+                }
+
+
+                let answer;
+
+
+                if (operator === "+") {
+
+                    answer =
+                        first + second;
+
+                } else if (operator === "-") {
+
+                    answer =
+                        first - second;
+
+                } else if (
+                    operator === "*" ||
+                    operator === "×"
+                ) {
+
+                    answer =
+                        first * second;
+
+                } else if (
+                    operator === "/" ||
+                    operator === "÷"
+                ) {
+
+                    if (second === 0) {
+
+                        return "You can't divide by zero! ❌";
+
+                    }
+
+                    answer =
+                        first / second;
+
+                }
+
+
+                return (
+                    first +
+                    " " +
+                    operator +
+                    " " +
+                    second +
+                    " = " +
+                    answer
+                );
+
+            }
+
+
+            return null;
+
+        }
+
+
+        /* =====================================
+           BOT REPLIES
+           ===================================== */
+
+        function getBotReply(message) {
+
+            let text =
+                message.toLowerCase().trim();
+
+
+            /* MATH FIRST */
+
+            let mathAnswer =
+                calculateMath(text);
+
+            if (mathAnswer !== null) {
+
+                return mathAnswer + " 🧮";
+
+            }
+
+
+            /* GREETING */
+
+            if (
+                text.includes("hello") ||
+                text.includes("hi") ||
+                text.includes("hey")
+            ) {
+
+                return "Hello! 👋 I'm CodeSpark Bot. How can I help?";
+
+            }
+
+
+            /* NAME */
+
+            if (
+                text.includes("your name") ||
+                text.includes("who are you")
+            ) {
+
+                return "I'm CodeSpark Bot 🤖, a small assistant built into this website!";
+
+            }
+
+
+            /* WEBSITE */
+
+            if (
+                text.includes("website") ||
+                text.includes("codespark")
+            ) {
+
+                return "This is CodeSpark! 🚀 It contains projects, games, an age calculator and more.";
+
+            }
+
+
+            /* GAME */
+
+            if (
+                text.includes("game") ||
+                text.includes("coin")
+            ) {
+
+                return "Try the Catch the Coin game! 🪙 You have 30 seconds to get the highest score.";
+
+            }
+
+
+            /* ROBOT */
+
+            if (
+                text.includes("robot") ||
+                text.includes("arduino")
+            ) {
+
+                return "The Fire Fighting Robot is one of the projects on this website. 🤖🔥";
+
+            }
+
+
+            /* AGE */
+
+            if (text.includes("age")) {
+
+                return "You can calculate an age using the Age Calculator section. 🎂";
+
+            }
+
+
+            /* TIME */
+
+            if (text.includes("time")) {
+
+                return "The current time is " +
+                    new Date().toLocaleTimeString() +
+                    " 🕐";
+
+            }
+
+
+            /* DATE */
+
+            if (text.includes("date")) {
+
+                return "Today's date is " +
+                    new Date().toLocaleDateString("en-GB") +
+                    " 📅";
+
+            }
+
+
+            /* THANKS */
+
+            if (text.includes("thank")) {
+
+                return "You're welcome! 😄";
+
+            }
+
+
+            /* BYE */
+
+            if (text.includes("bye")) {
+
+                return "Goodbye! 👋 Come back soon!";
+
+            }
+
+
+            /* HELP */
+
+            if (text.includes("help")) {
+
+                return "Try maths like 25 + 75, 100 × 5, 1000 ÷ 10, half of 80, or 20% of 500. You can also ask me about the website! 🤖";
+
+            }
+
+
+            /* DEFAULT */
+
+            return "Hmm 🤔 I don't know that yet. Try a maths question or ask me about the website, games, robot, age calculator, time, or date!";
+
+        }
+
+
+        /* LOADING */
+
+        window.addEventListener(
+            "load",
+            function() {
+
+                document.getElementById(
+                    "loader"
+                ).style.display =
+                    "none";
+
+            }
+        );
+
+
+        /* TOP BUTTON */
+
+        window.onscroll = function() {
+
+            if (
+                document.documentElement.scrollTop > 200
+            ) {
+
+                document.getElementById(
+                    "topBtn"
+                ).style.display =
+                    "block";
+
+            } else {
+
+                document.getElementById(
+                    "topBtn"
+                ).style.display =
+                    "none";
+
+            }
+
+        };
+
+
+        function goTop() {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
